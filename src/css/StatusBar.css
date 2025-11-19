@@ -1,0 +1,19 @@
+.status-bar {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+.status-bar input[type='radio'] {
+    display: none;
+}
+.status-type {
+    cursor: pointer;
+    flex-grow: 1;
+    background-color: whitesmoke;
+    text-align: center;
+}
+.status-bar input[type='radio']:checked + span{
+    background-color: #217093;
+    color: whitesmoke;
+    display: block;
+}

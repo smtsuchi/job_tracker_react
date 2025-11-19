@@ -1,0 +1,23 @@
+.mycalendar-container {
+    position: relative;
+    border: 1px solid #212121;
+    border-radius: 4px;
+    justify-content: center;
+    padding: 4px;
+    min-width: 300px;
+    background-color: white;
+}
+.mycalendar {
+    position: absolute;
+    z-index: 100;
+}
+.shrink {
+    flex-shrink: 1;
+}
+.grow1 {
+    text-align: left;
+    flex-grow: 1;
+}
+.grow10 {
+    flex-grow: 10;
+}

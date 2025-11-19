@@ -1,0 +1,50 @@
+#hero_0 {
+    background-image: url('https://huntr.co/images/advisor_heroes/advisor_hero_job_tracker.png');
+    background-size: 1199px auto;
+}
+#hero_1 {
+    background-image: url('https://huntr.co/images/job-detail.png');
+    background-size: 711px 796px;
+}
+@media (max-width: 1023px){
+    .large-img-bkgd {
+        width: 100% !important;
+        max-height: 550px;
+        left: 0;
+    }
+    #large-img-bkgd-0{
+        width: 100% !important;
+    }
+    #large-img-bkgd-1{
+        width: 100% !important;
+    }
+}
+.large-img-bkgd{
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px rgba(25,4,69, 0.1), 0 10px 20px 0 rgba(25,4,69, 0.05);
+    
+    height: 650px;
+    width: 721px;
+
+}
+
+.top-fold-bkgd {
+    z-index: -1;
+    position: absolute;
+    height: 700px;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background-color: #fbfbff;
+    border-bottom: 1px solid rgba(25,4,69,0.1);
+}
+.image-box {
+    width: 284px;
+    height: 212px;
+    border-radius: 6px;
+    border: 1px solid rgba(25,4,69,0.1);
+    box-shadow: 0px 3px 10px rgba(25,4,69,0.05);
+    background-size: 269px 212px;
+    background-repeat: no-repeat;
+    margin-bottom: 40px;
+}
