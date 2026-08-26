@@ -1,0 +1,25 @@
+.color-picker {
+    display: flex;
+    flex-wrap: wrap;
+    width: 252px;
+}
+
+.color-picker__swatch {
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    outline: none;
+    transition: box-shadow 100ms ease-in-out, transform 100ms ease-in-out;
+    box-shadow: currentColor 0 0 0 0 inset;
+}
+
+.color-picker__swatch:hover,
+.color-picker__swatch:focus-visible {
+    box-shadow: currentColor 0 0 0 3px inset;
+    transform: scale(1.1);
+}
+
+.color-picker__swatch.is-selected {
+    box-shadow: currentColor 0 0 0 3px inset;
+}

@@ -1,70 +1,57 @@
-# Getting Started with Create React App
+# Trackr
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A job application tracker with a drag-and-drop board (wishlist → applied → interviewing → offer),
+per-job notes, contacts and keywords.
 
-## Available Scripts
+Built with **React 19**, **Vite**, **Tailwind CSS v4** and **React Router 7**.
 
-In the project directory, you can run:
+## Getting started
 
-### `npm start`
+```bash
+npm install
+npm run dev
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+The app runs at [http://localhost:3000](http://localhost:3000).
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Environment
 
-### `npm test`
+Create a `.env` in the project root:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```
+VITE_BACKEND_URL=https://your-api-host
+```
 
-### `npm run build`
+Only variables prefixed with `VITE_` are exposed to the client, and they are read via
+`import.meta.env.VITE_*`. Note that anything you put here is **bundled into the public
+JavaScript** — never put secrets in it.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Scripts
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+| Command            | What it does                                              |
+| ------------------ | --------------------------------------------------------- |
+| `npm run dev`      | Start the dev server with hot module replacement           |
+| `npm run build`    | Production build into `dist/`                              |
+| `npm run preview`  | Serve the production build locally to check it             |
+| `npm test`         | Run Vitest in watch mode                                   |
+| `npm run test:run` | Run the test suite once (CI)                               |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Deployment
 
-### `npm run eject`
+`npm run build` emits to `dist/`, which is what `firebase.json` serves:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+npm run build
+firebase deploy
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Notes on the stack
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Files containing JSX use the `.jsx` extension — Vite does not transform JSX inside `.js`.
+- Tailwind v4 is configured CSS-first: `src/index.css` is just `@import "tailwindcss";` and
+  there is no `tailwind.config.js`. Customise the theme with `@theme` in that file.
+- Drag and drop uses [`@hello-pangea/dnd`](https://github.com/hello-pangea/dnd), the maintained
+  fork of the abandoned `react-beautiful-dnd`. The API is identical, but the DOM data
+  attributes are `data-rfd-*` rather than `data-rbd-*`.
+- Animations use `motion` (the package formerly published as `framer-motion`), imported
+  from `motion/react`.

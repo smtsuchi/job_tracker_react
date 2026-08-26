@@ -1,21 +1,27 @@
-import React, { useEffect, useState } from 'react';
-import '../css/AddJob.css';
+import { useEffect, useState } from 'react';
+import { Navigate, useParams } from 'react-router-dom';
 import Calendar from 'react-calendar';
 import 'react-calendar/dist/Calendar.css';
-import StarRating from './StarRating';
-import StatusBar from './StatusBar';
-import { GrFormClose } from 'react-icons/gr';
-import { CirclePicker } from 'react-color';
-import { BsCalendar2Check } from 'react-icons/bs';
+import StarRating from '../components/StarRating';
+import StatusBar from '../components/StatusBar';
+import ColorPicker from '../components/ColorPicker';
 import { convertDateToYYMMDD, convertYYYMMDDtoDate, convertToReadable } from '../times';
-import '../css/MyCalendar.css';
-import { Misc } from './Misc';
-import { LogoInput } from './LogoInput';
+import { GrFormClose } from 'react-icons/gr';
+import { BsCalendar2Check } from 'react-icons/bs';
+import Misc from '../components/Misc';
+import Container from '../components/Container';
+import { LogoInput } from '../components/LogoInput';
 
-const REACT_APP_BACKEND_URL = process.env.REACT_APP_BACKEND_URL
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL
 
-const AddJob = ({ columnMap, currentUser, isOpen, setIsOpen, setColumnMap }) => {
+
+const JobDetails = ({ currentUser }) => {
+    const { jobId } = useParams();
+
     const [jobTitle, setJobTitle] = useState('');
+    const [company, setCompany] = useState('');
+    const [logoUrl, setLogoUrl] = useState('');
+    const [jobLocation, setJobLocation] = useState('');
     const [appliedOn, setAppliedOn] = useState(null);
     const [followUp, setFollowUp] = useState(null);
     const [showAppliedOn, setShowAppliedOn] = useState(false);
@@ -23,25 +29,52 @@ const AddJob = ({ columnMap, currentUser, isOpen, setIsOpen, setColumnMap }) => 
     const [status, setStatus] = useState('wishlist');
     const [color, setColor] = useState({});
     const [excitement, setExcitement] = useState(0)
-    const [logoUrl, setLogoUrl] = useState('')
-    
+    const [redirect, setRedirect] = useState(false)
+    const [keywords, setKeywords] = useState('');
+    const [notes, setNotes] = useState('');
+    const [description, setDescription] = useState('');
+    const [additionalDetails, setAdditionalDetails] = useState('');
+    let rank;
+    const getJob = async () => {
+        const res = await fetch(`${BACKEND_URL}/jobs/${jobId}/`, {
+            method: "GET",
+            headers: {
+                "Authorization": `Token ${currentUser.token}`
+            }
+        });
+        const data = await res.json();
+        console.log(data)
+
+        setJobTitle(data.data.jobTitle)
+        setCompany(data.data.company)
+        setLogoUrl(data.data.logo_url)
+        setJobLocation(data.data.location)
+        setAppliedOn(convertYYYMMDDtoDate(data.data.appliedOn))
+        setFollowUp(convertYYYMMDDtoDate(data.data.followUp))
+        setDescription(data.data.description)
+        setNotes(data.data.notes)
+        setStatus(data.job_status)
+        setColor({ hex: data.data.color })
+        setExcitement(data.data.excitement)
+        rank = data.data.rank
+    };
+    useEffect(() => { getJob() }, [])
     const handleSubmit = async (e) => {
         e.preventDefault();
-        // const theStatus = e.target.status.value;
         const reqBody = {
-            job_title: e.target.jobTitle.value,
-            company: e.target.company.value,
-            location: e.target.jobLocation.value,
+            job_title: jobTitle,
+            company: company,
+            location: jobLocation,
             applied_on: convertDateToYYMMDD(appliedOn),
             follow_up: convertDateToYYMMDD(followUp),
             excitement: excitement,
             status: status,
             color: color.hex,
-            rank: columnMap[status].length,
+            rank: rank,
             logo_url: logoUrl
         }
         console.log('reqBody', reqBody)
-        const res = await fetch(`${REACT_APP_BACKEND_URL}/jobs/add/`, {
+        const res = await fetch(`${BACKEND_URL}/jobs/update/${jobId}/`, {
             method: "POST",
             headers: {
                 'Content-Type': 'application/json',
@@ -51,15 +84,7 @@ const AddJob = ({ columnMap, currentUser, isOpen, setIsOpen, setColumnMap }) => 
         });
         const data = await res.json();
         console.log(data)
-        if (data.status_code === 'success') {
-            setColumnMap(prev => {
-                console.log('cM', columnMap);
-                console.log('p', prev)
-                prev[status].push(data.obj);
-                return prev
-            })
-            setIsOpen(false);
-        }
+        if (data.status_code === 'success') { setRedirect(true) }
     };
     const onElemFocus = (e) => {
         e.target.parentElement.classList.add("focusWithText");
@@ -73,50 +98,50 @@ const AddJob = ({ columnMap, currentUser, isOpen, setIsOpen, setColumnMap }) => 
     useEffect(() => {
         const fieldArray = ['jobTitle', 'company', 'jobLocation']
         const myArr = []
-        if (isOpen) {
-            for (let field of fieldArray) {
-                let fieldHTML = document.getElementById('add_' + field);
-                myArr.push(fieldHTML)
-                fieldHTML.addEventListener('focus', onElemFocus);
-                fieldHTML.addEventListener('blur', onElemBlur);
-            }
+
+        for (let field of fieldArray) {
+            let fieldHTML = document.getElementById('add_' + field);
+            myArr.push(fieldHTML)
+            fieldHTML.addEventListener('focus', onElemFocus);
+            fieldHTML.addEventListener('blur', onElemBlur);
         }
+
         return () => {
-            if (isOpen) {
-                for (let field of myArr) {
-                    // let fieldHTML = document.getElementById('add_' + field);
-                    field.removeEventListener('focus', onElemFocus);
-                    field.removeEventListener('blur', onElemBlur);
-                }
+
+            for (let field of myArr) {
+                // let fieldHTML = document.getElementById('add_' + field);
+                field.removeEventListener('focus', onElemFocus);
+                field.removeEventListener('blur', onElemBlur);
             }
+
         }
-    }, [isOpen]);
-    if (!isOpen) return null
-    return (
-        <div className='modal glass'>
+    }, []);
+    return redirect ? <Navigate to='/' /> : (
+        <div className='glass boxy'>
             <div className='job-box-background' style={{ backgroundColor: color.hex }} />
             <form id='add-job-form' className='add-job-grid gap-5' onSubmit={(e) => handleSubmit(e)}>
                 <div className='modal-btn-container'>
-                    <GrFormClose className='modal-btn' onClick={() => setIsOpen(false)} />
-                    <button type='submit' style={{color: !color.hex||color.hex==='#ffeb3b'||color.hex===''? '#212121' : 'white'}}>ADD</button>
                     <div></div>
+                    <button type='submit' style={{color: color.hex==='#ffeb3b'||color.hex===''? '#212121' : 'white'}}>UPDATE</button>
+                    <div >
+                    </div>
                 </div>
                 <div className='logo justify-self-center'>
                     <LogoInput logoUrl={logoUrl} setLogoUrl={setLogoUrl}/>
                 </div>
                 <div className="jobTitle">
-                    <div className="inputGroup inputGroup1">
-                        <input type="text" id="add_jobTitle" name='jobTitle' value={jobTitle} onChange={(e) => { setJobTitle(e.value) }} maxLength="256" autoComplete="off" required />
+                    <div className="inputGroup inputGroup1 focusWithText">
+                        <input type="text" id="add_jobTitle" name='jobTitle' value={jobTitle} onChange={(e) => { setJobTitle(e.target.value) }} maxLength="256" autoComplete="off" />
                         <p className="helper helper1">Add a role or position</p>
                     </div>
                 </div>
                 <div className='nameAndLocation'>
-                    <div className="inputGroup inputGroup2">
-                        <input type="text" id="add_company" name='company' className="company" maxLength="256" autoComplete="off" required />
+                    <div className="inputGroup inputGroup2 focusWithText">
+                        <input type="text" id="add_company" name='company' className="company" value={company} onChange={(e) => { setCompany(e.target.value) }} maxLength="256" autoComplete="off" />
                         <p className="helper helper1">Company Name</p>
                     </div>
-                    <div className="inputGroup inputGroup2">
-                        <input type="text" id="add_jobLocation" name='jobLocation' className="jobLocation" maxLength="256" autoComplete="off" />
+                    <div className="inputGroup inputGroup2 focusWithText">
+                        <input type="text" id="add_jobLocation" name='jobLocation' className="jobLocation" value={jobLocation} onChange={(e) => { setJobLocation(e.target.value) }} maxLength="256" autoComplete="off" />
                         <p className="helper helper1">Add a location</p>
                     </div>
                 </div>
@@ -126,7 +151,7 @@ const AddJob = ({ columnMap, currentUser, isOpen, setIsOpen, setColumnMap }) => 
                             <h5 className='flex cursor font-semibold items-center' onClick={() => setShowAppliedOn(prev => !prev)}>
                                 Applied On &nbsp; <BsCalendar2Check />
                             </h5>
-                            <div className='d-flex cursor'>
+                            <div className='flex cursor'>
                                 <h5 className='grow1' onClick={() => setShowAppliedOn(prev => !prev)}>{!!appliedOn ? <>Date: {convertToReadable(appliedOn)} </> : <>Add a date </>} </h5>
                                 {!!appliedOn ? <GrFormClose className='modal-btn' onClick={() => setAppliedOn(null)} /> : null}
                             </div>
@@ -137,7 +162,7 @@ const AddJob = ({ columnMap, currentUser, isOpen, setIsOpen, setColumnMap }) => 
                 <div className='followUp'>
                     <div className='mycalendar-container no-select'>
                         <div className=''>
-                            <h5 className='flex cursor font-semibold items-center' onClick={() => setShowFollowUp(prev => !prev)}>
+                            <h5 className='d-flex cursor font-semibold items-center' onClick={() => setShowFollowUp(prev => !prev)}>
                                 Followed Up On &nbsp; <BsCalendar2Check />
                             </h5>
                             <div className='d-flex cursor'>
@@ -150,19 +175,26 @@ const AddJob = ({ columnMap, currentUser, isOpen, setIsOpen, setColumnMap }) => 
                 </div>
                 <div className='excitement'>
                     <StarRating rating={excitement} setRating={setExcitement} />
-                    <CirclePicker onChange={(c) => setColor(c)} />
+                    <div className='flex justify-center'>
+                        <ColorPicker color={color} onChange={(c) => setColor(c)} />
+                    </div>
                 </div>
                 <div className="statusBar">
                     <StatusBar status={status} setStatus={setStatus} />
                 </div>
-                {/* <div className='misc'>
-                    <div className="jobDescription">
-                    <textarea className='keywords__textarea' rows={16} defaultValue={description} onChange={(e)=>{setTempDescription(e.target.value)}}>
-                    </textarea>
-                    </div>
-                </div> */}
             </form>
+            <div className='misc'>
+                <Misc
+                    keywords={keywords} setKeywords={setKeywords}
+                    description={description} setDescription={setDescription}
+                    notes={notes} setNotes={setNotes}
+                    additionalDetails={additionalDetails} setAdditionalDetails={setAdditionalDetails}
+                    currentUser={currentUser}
+                    jobId={jobId}
+                    color={color}
+                />
+            </div>
         </div>
     )
 };
-export default AddJob;
+export default JobDetails;

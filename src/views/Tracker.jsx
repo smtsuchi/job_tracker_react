@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
-import { DragDropContext } from "react-beautiful-dnd";
+import { DragDropContext } from '@hello-pangea/dnd';
 import JobListColumn from "../components/JobListColumn";
 import { reorderColumnMap } from "../reorder";
 import { FaPlus } from 'react-icons/fa';
 
-const REACT_APP_BACKEND_URL = process.env.REACT_APP_BACKEND_URL
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL
 
 
 const Tracker = ({ currentUser, columnMap, setColumnMap, isOpen, setIsOpen }) => {
@@ -13,7 +13,7 @@ const Tracker = ({ currentUser, columnMap, setColumnMap, isOpen, setIsOpen }) =>
 
     const getJobs = async () => {
         console.log('getting jobs')
-        const res = await fetch(`${REACT_APP_BACKEND_URL}/jobs/`, {
+        const res = await fetch(`${BACKEND_URL}/jobs/`, {
             method: "GET",
             headers: {
                 "Authorization": `Token ${currentUser.token}`
@@ -30,7 +30,7 @@ const Tracker = ({ currentUser, columnMap, setColumnMap, isOpen, setIsOpen }) =>
         for (let column of columnsChanged) {
             myReorderedMap[column] = reorderedMap[column]
         }
-        const res = await fetch(`${REACT_APP_BACKEND_URL}/jobs/update/`, {
+        const res = await fetch(`${BACKEND_URL}/jobs/update/`, {
             method: "POST",
             headers: {
                 "Content-Type": 'application/json',

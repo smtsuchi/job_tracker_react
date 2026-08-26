@@ -1,12 +1,13 @@
+/* Height and padding are supplied by the `h-full` / `p-4` utilities on these
+   elements. Declaring them here too would win outright under Tailwind v4, because
+   this file is unlayered and every Tailwind utility sits inside `@layer utilities`. */
 .drag-container {
     display: flex;
     flex-direction: row;
     /* justify-content: space-around; */
-    height: 50vh;
 }
 .drag-column {
     border: 1px solid rgb(243, 243, 243);
-    padding: 4px;
     border-radius: 8px;
     flex-grow: 1;
     min-width: 275px;

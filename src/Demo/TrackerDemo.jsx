@@ -1,5 +1,5 @@
 import React from 'react';
-import { DragDropContext } from "react-beautiful-dnd";
+import { DragDropContext } from '@hello-pangea/dnd';
 import { reorderColumnMap } from "../reorder";
 import JobListColumnDemo from './JobListColumnDemo';
 
@@ -17,7 +17,7 @@ const TrackerDemo = ({ columnMap, setColumnMap }) => {
                 }
 
             }}>
-            <div className="drag-container no-select">
+            <div className="drag-container no-select h-[50vh]">
                 {Object.entries(columnMap).map(([column, jobList]) => (
                     <JobListColumnDemo
                         internalScroll

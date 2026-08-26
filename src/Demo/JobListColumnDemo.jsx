@@ -1,5 +1,5 @@
 import React from 'react';
-import { Droppable, Draggable } from 'react-beautiful-dnd';
+import { Droppable, Draggable } from '@hello-pangea/dnd';
 import JobBoxDemo from './JobBoxDemo';
 
 const JobListColumnDemo = ({jobList, listId, listType, internalScroll, isCombineEnabled}) => {
@@ -32,9 +32,9 @@ const JobListColumnDemo = ({jobList, listId, listType, internalScroll, isCombine
         isCombineEnabled={isCombineEnabled}
         >
             {(dropProvided)=>(
-                <div {...dropProvided.droppableProps} className="drag-column">
+                <div {...dropProvided.droppableProps} className="drag-column p-4">
                     <div>
-                        <h1>{dropProvided.droppableProps['data-rbd-droppable-id'].toUpperCase()}</h1>
+                        <h1>{listId.toUpperCase()}</h1>
                         <h4>{jobList.length} Jobs</h4>
                     </div>
                     {internalScroll?(

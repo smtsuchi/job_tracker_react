@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { AiFillEdit } from 'react-icons/ai';
 import Contact from './Contact';
 
-const REACT_APP_BACKEND_URL = process.env.REACT_APP_BACKEND_URL
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL
 
 const Contacts = ({ currentUser, jobId, color }) => {
     const [addContact, setAddContact] = useState(false);
@@ -13,7 +13,7 @@ const Contacts = ({ currentUser, jobId, color }) => {
     const [phone, setPhone] = useState('');
     const [notes, setNotes] = useState('');
     const getContacts = async () => {
-        const res = await fetch(`${REACT_APP_BACKEND_URL}/jobs/contacts/get/${jobId}/`, {
+        const res = await fetch(`${BACKEND_URL}/jobs/contacts/get/${jobId}/`, {
             method: "GET",
             headers: {
                 "Authorization": `Token ${currentUser.token}`
@@ -35,7 +35,7 @@ const Contacts = ({ currentUser, jobId, color }) => {
             phone: e.target.phone.value,
             notes: e.target.notes.value
         }
-        const res = await fetch(`${REACT_APP_BACKEND_URL}/jobs/contacts/add/${jobId}/`, {
+        const res = await fetch(`${BACKEND_URL}/jobs/contacts/add/${jobId}/`, {
             method: "POST",
             headers: {
                 'Content-Type': 'application/json',

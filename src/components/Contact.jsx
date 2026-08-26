@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { MdOutlineEmail } from 'react-icons/md';
 import { BsFillTelephoneFill } from 'react-icons/bs';
 
-const REACT_APP_BACKEND_URL = process.env.REACT_APP_BACKEND_URL
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL
 
 const Contact = ({ c, currentUser }) => {
     const [editContact, setEditContact] = useState(false);
@@ -35,7 +35,7 @@ const Contact = ({ c, currentUser }) => {
             notes: tempNotes !== null ? tempNotes : notes
         }
         console.log(reqBody)
-        const res = await fetch(`${REACT_APP_BACKEND_URL}/jobs/contacts/update/${c.id}/`, {
+        const res = await fetch(`${BACKEND_URL}/jobs/contacts/update/${c.id}/`, {
             method: "POST",
             headers: {
                 'Content-Type': 'application/json',

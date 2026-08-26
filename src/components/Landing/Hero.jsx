@@ -17,7 +17,6 @@ export const Hero = () => (
         >
             <div
                 className='
-                    w-50
                     flex-1
                     flex
                     justify-center

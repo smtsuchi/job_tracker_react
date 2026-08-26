@@ -2,7 +2,7 @@ import {  useState } from 'react';
 import { AiFillEdit } from 'react-icons/ai';
 
 
-const REACT_APP_BACKEND_URL = process.env.REACT_APP_BACKEND_URL
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL
 
 
 const Keywords = ({ keywords, setKeywords, description, setDescription, currentUser, jobId }) => {
@@ -11,7 +11,7 @@ const Keywords = ({ keywords, setKeywords, description, setDescription, currentU
     const handleSubmit = async (e) => {
         e.preventDefault();
         const d = tempDescription?tempDescription:description
-        const res = await fetch(`${REACT_APP_BACKEND_URL}/jobs/description/update/${jobId}/`, {
+        const res = await fetch(`${BACKEND_URL}/jobs/description/update/${jobId}/`, {
             method: "POST",
             headers: {
                 'Content-Type': 'application/json',

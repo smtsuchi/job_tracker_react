@@ -53,7 +53,8 @@
     grid-template-columns: 1fr 1fr 1fr;
     /* grid-template-rows: 1fr 1fr 1fr 1fr; */
     width: 100%;
-    gap: 0px 0px;
+    /* gap comes from the `gap-5` utility on the element; declaring it here would
+       outrank it, since this file is unlayered and utilities live in @layer utilities. */
     grid-auto-flow: row;
     grid-template-areas:
         "btn btn btn"
@@ -68,7 +69,8 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         width: 100%;
-        gap: 0px 0px;
+        /* gap comes from the `gap-5` utility on the element; declaring it here would
+           outrank it, since this file is unlayered and utilities live in @layer utilities. */
         grid-auto-flow: row;
         grid-template-areas:
             "btn btn"
@@ -86,7 +88,8 @@
         display: grid;
         grid-template-columns: 1fr;
         width: 100%;
-        gap: 0px 0px;
+        /* gap comes from the `gap-5` utility on the element; declaring it here would
+           outrank it, since this file is unlayered and utilities live in @layer utilities. */
         grid-auto-flow: row;
         grid-template-areas:
             "btn"

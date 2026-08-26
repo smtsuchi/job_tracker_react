@@ -2,11 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import Login from '../components/Login';
 import Register from '../components/Register';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import '../css/Auth.css';
 import '../css/Auth.scss';
 
-const REACT_APP_BACKEND_URL = process.env.REACT_APP_BACKEND_URL
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL
 
 
 const backdropVariants = {
@@ -46,7 +46,7 @@ const Auth = ({ setCurrentUser }) => {
     let username, email, password, password2
 
     const getJobs = async (token) => {
-        const res = await fetch(`${REACT_APP_BACKEND_URL}/jobs/`, {
+        const res = await fetch(`${BACKEND_URL}/jobs/`, {
             method: "GET",
             headers: { "Authorization": `Token ${token}` }
         });
@@ -54,7 +54,7 @@ const Auth = ({ setCurrentUser }) => {
         return data
     };
     const getUser = async (username, password) => {
-        const res = await fetch(`${REACT_APP_BACKEND_URL}/api/login/`, {
+        const res = await fetch(`${BACKEND_URL}/api/login/`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -77,7 +77,7 @@ const Auth = ({ setCurrentUser }) => {
             alert("passwords don't match")
             return
         }
-        const res = await fetch(`${REACT_APP_BACKEND_URL}/api/register/`, {
+        const res = await fetch(`${BACKEND_URL}/api/register/`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
